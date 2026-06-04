@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduAI Review — AI & Pendidikan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0d1f1a;
+      --bg2: #112219;
+      --bg3: #0a1812;
+      --surface: #163026;
+      --surface2: #1e3d30;
+      --teal: #2dd4a0;
+      --teal-dim: #1aa87b;
+      --amber: #f5b944;
+      --amber-dim: #c99228;
+      --rose: #f06478;
+      --text: #e8f5f0;
+      --text-muted: #7aaa94;
+      --text-dim: #3d6e58;
+      --border: #1e3d30;
+      --border-bright: #2dd4a030;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg3); }
+    ::-webkit-scrollbar-thumb { background: var(--teal-dim); border-radius: 3px; }
+
+    /* ─── TICKER ─── */
+    .ticker-wrap {
+      background: var(--teal);
+      padding: 7px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .ticker-inner {
+      display: inline-block;
+      animation: ticker 28s linear infinite;
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: var(--bg3);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+    @keyframes ticker {
+      0% { transform: translateX(100vw); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--bg3);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw;
+      height: 64px;
+      backdrop-filter: blur(12px);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .logo-badge {
+      background: var(--teal);
+      color: var(--bg3);
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      font-weight: 500;
+      padding: 2px 7px;
+      border-radius: 2px;
+      letter-spacing: 0.1em;
+    }
+    .nav-links {
+      display: flex; gap: 32px; list-style: none;
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--teal); }
+    .nav-cta {
+      background: var(--teal);
+      color: var(--bg3) !important;
+      padding: 8px 18px;
+      border-radius: 3px;
+      font-weight: 500 !important;
+    }
+    .nav-cta:hover { background: var(--teal-dim) !important; color: var(--bg3) !important; }
+
+    /* ─── HERO ─── */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 90vh;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-left {
+      padding: 80px 5vw 60px;
+      display: flex; flex-direction: column; justify-content: center;
+      border-right: 1px solid var(--border);
+      background: linear-gradient(135deg, var(--bg) 60%, #0f2a1e);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-left::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, #2dd4a015 0%, transparent 70%);
+      top: -100px; left: -100px;
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--teal);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .hero-tag::before {
+      content: '';
+      display: inline-block; width: 24px; height: 2px;
+      background: var(--teal);
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(42px, 5vw, 72px);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      margin-bottom: 28px;
+      color: var(--text);
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--teal);
+    }
+    .hero-desc {
+      font-size: 18px;
+      color: var(--text-muted);
+      max-width: 500px;
+      line-height: 1.7;
+      margin-bottom: 40px;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--teal);
+      color: var(--bg3);
+      padding: 14px 28px;
+      font-weight: 500;
+      font-size: 14px;
+      border-radius: 3px;
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary:hover { background: var(--teal-dim); transform: translateY(-1px); }
+    .btn-secondary {
+      border: 1px solid var(--border-bright);
+      color: var(--teal);
+      padding: 14px 28px;
+      font-size: 14px;
+      border-radius: 3px;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-secondary:hover { border-color: var(--teal); background: #2dd4a010; }
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-right img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0.7;
+      filter: saturate(0.6) brightness(0.8);
+      transition: transform 6s ease, opacity 0.5s;
+    }
+    .hero-right:hover img { transform: scale(1.03); opacity: 0.9; }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, var(--bg) 0%, transparent 40%),
+                  linear-gradient(to top, var(--bg) 0%, transparent 35%);
+    }
+    .hero-caption {
+      position: absolute; bottom: 24px; left: 28px; right: 28px;
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-style: italic;
+      color: var(--text);
+      line-height: 1.4;
+    }
+    .hero-caption span {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      font-style: normal;
+      color: var(--amber);
+      display: block;
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    /* ─── STATS BAR ─── */
+    .stats-bar {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--border);
+    }
+    .stat-item {
+      padding: 32px 5vw;
+      border-right: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-item::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--teal);
+      transition: width 0.5s ease;
+    }
+    .stat-item:hover::after { width: 100%; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 900;
+      color: var(--teal);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* ─── SECTION ─── */
+    section { border-bottom: 1px solid var(--border); }
+    .section-header {
+      padding: 40px 5vw 0;
+      display: flex; align-items: center; gap: 16px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .section-line {
+      flex: 1; height: 1px;
+      background: linear-gradient(to right, var(--teal-dim), transparent);
+    }
+
+    /* ─── FEATURED GRID ─── */
+    .featured-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: auto auto;
+      padding: 0;
+    }
+    .card {
+      position: relative;
+      overflow: hidden;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .card:hover { background: var(--surface); }
+    .card:last-child { border-right: none; }
+    .card-img {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      opacity: 0.65;
+      filter: saturate(0.5) brightness(0.85);
+      transition: opacity 0.4s, transform 0.5s;
+      display: block;
+    }
+    .card:hover .card-img { opacity: 0.9; transform: scale(1.04); }
+    .card-img-wrap { overflow: hidden; position: relative; }
+    .card-img-wrap::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, var(--bg) 0%, transparent 60%);
+    }
+    .card-body { padding: 24px 28px; }
+    .card-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    .card.featured .card-title { font-size: 32px; }
+    .card-excerpt {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-meta {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 16px;
+      display: flex; align-items: center; gap: 12px;
+      font-family: 'DM Mono', monospace;
+    }
+    .card-meta .dot { color: var(--amber); }
+
+    /* small card variant */
+    .card.small .card-body { padding: 20px 22px; }
+    .card.small .card-title { font-size: 17px; }
+    .card.small .card-img-wrap { aspect-ratio: 3/2; }
+
+    /* span full height */
+    .card.featured { grid-row: 1 / 3; }
+
+    /* ─── OPINION / QUOTE ─── */
+    .opinion-strip {
+      background: var(--surface);
+      display: grid; grid-template-columns: 1fr 2fr;
+      align-items: center;
+      padding: 0;
+    }
+    .opinion-label-block {
+      padding: 60px 5vw;
+      border-right: 1px solid var(--border);
+    }
+    .opinion-label {
+      font-family: 'Playfair Display', serif;
+      font-size: 52px;
+      font-weight: 900;
+      font-style: italic;
+      color: var(--teal);
+      line-height: 1;
+    }
+    .opinion-cards {
+      padding: 40px 5vw;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 32px;
+    }
+    .opinion-item {}
+    .opinion-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-style: italic;
+      color: var(--text);
+      line-height: 1.5;
+      margin-bottom: 12px;
+      border-left: 3px solid var(--amber);
+      padding-left: 18px;
+    }
+    .opinion-author {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: 'DM Mono', monospace;
+      letter-spacing: 0.08em;
+    }
+
+    /* ─── TOPICS GRID ─── */
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 0 5vw 60px;
+      gap: 32px;
+      margin-top: 40px;
+    }
+    .topic-card {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.2s;
+      background: var(--surface);
+    }
+    .topic-card:hover { border-color: var(--teal-dim); transform: translateY(-3px); }
+    .topic-card img {
+      width: 100%; aspect-ratio: 16/9;
+      object-fit: cover;
+      opacity: 0.6;
+      filter: saturate(0.4) brightness(0.9);
+      transition: opacity 0.4s;
+    }
+    .topic-card:hover img { opacity: 0.85; filter: saturate(0.7) brightness(0.95); }
+    .topic-body { padding: 22px; }
+    .topic-num {
+      font-family: 'DM Mono', monospace;
+      font-size: 48px;
+      color: var(--border);
+      font-weight: 500;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .topic-card:hover .topic-num { color: var(--teal-dim); }
+    .topic-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    .topic-desc { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+    /* ─── DATA VIZ SECTION ─── */
+    .data-section {
+      display: grid; grid-template-columns: 3fr 2fr;
+      min-height: 420px;
+    }
+    .data-chart {
+      padding: 50px 5vw;
+      border-right: 1px solid var(--border);
+    }
+    .data-chart h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .data-chart p { font-size: 14px; color: var(--text-muted); margin-bottom: 36px; }
+    .bar-chart { display: flex; flex-direction: column; gap: 18px; }
+    .bar-item { display: flex; align-items: center; gap: 14px; }
+    .bar-label { font-size: 12px; color: var(--text-muted); width: 140px; flex-shrink: 0; font-family: 'DM Mono', monospace; }
+    .bar-track {
+      flex: 1; height: 10px;
+      background: var(--surface2);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 2px;
+      animation: barGrow 1.2s ease forwards;
+      transform-origin: left;
+    }
+    @keyframes barGrow { from { width: 0 !important; } }
+    .bar-pct { font-family: 'DM Mono', monospace; font-size: 13px; color: var(--teal); width: 40px; text-align: right; }
+
+    .data-aside {
+      padding: 50px 4vw;
+      display: flex; flex-direction: column; gap: 28px;
+    }
+    .data-stat-big {
+      border-left: 3px solid var(--teal);
+      padding-left: 20px;
+    }
+    .data-stat-big .big-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 56px;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1;
+    }
+    .data-stat-big .big-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    /* ─── NEWSLETTER ─── */
+    .newsletter {
+      background: linear-gradient(135deg, var(--surface) 0%, #0f2920 100%);
+      padding: 80px 5vw;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .newsletter::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #2dd4a012 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .newsletter h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 900;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+    .newsletter h2 em { font-style: italic; color: var(--teal); }
+    .newsletter p { color: var(--text-muted); max-width: 480px; margin: 0 auto 36px; font-size: 15px; }
+    .newsletter-form {
+      display: flex; gap: 10px; max-width: 440px; margin: 0 auto;
+    }
+    .newsletter-form input {
+      flex: 1;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 14px 18px;
+      border-radius: 3px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .newsletter-form input:focus { border-color: var(--teal); }
+    .newsletter-form input::placeholder { color: var(--text-dim); }
+    .newsletter-form button {
+      background: var(--amber);
+      color: var(--bg3);
+      border: none;
+      padding: 14px 24px;
+      border-radius: 3px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    .newsletter-form button:hover { background: var(--amber-dim); }
+
+    /* ─── LATEST ARTICLES ─── */
+    .latest-grid {
+      display: grid; grid-template-columns: 2fr 1fr;
+      padding: 0;
+    }
+    .latest-list { border-right: 1px solid var(--border); }
+    .latest-item {
+      display: grid; grid-template-columns: 1fr 140px;
+      border-bottom: 1px solid var(--border);
+      padding: 28px 5vw;
+      gap: 24px;
+      align-items: center;
+      transition: background 0.2s;
+      cursor: pointer;
+    }
+    .latest-item:hover { background: var(--surface); }
+    .latest-item:last-child { border-bottom: none; }
+    .latest-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      color: var(--amber);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 8px;
+    }
+    .latest-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .latest-excerpt { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+    .latest-img {
+      width: 140px; height: 90px;
+      object-fit: cover;
+      border-radius: 2px;
+      opacity: 0.65;
+      filter: saturate(0.4) brightness(0.85);
+      transition: opacity 0.3s;
+    }
+    .latest-item:hover .latest-img { opacity: 0.9; }
+    .sidebar {
+      padding: 36px 4vw;
+    }
+    .sidebar-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar-item {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: padding-left 0.2s;
+    }
+    .sidebar-item:hover { padding-left: 6px; }
+    .sidebar-item:last-child { border-bottom: none; }
+    .sidebar-num {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+    .sidebar-ttl {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--bg3);
+      border-top: 1px solid var(--border);
+      padding: 60px 5vw 36px;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px; margin-bottom: 48px;
+    }
+    .footer-brand {}
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px; font-weight: 900;
+      color: var(--text); margin-bottom: 12px;
+    }
+    .footer-tagline { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+    .footer-col h4 {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 10px; }
+    .footer-col a {
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: var(--teal); }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-dim);
+      font-family: 'DM Mono', monospace;
+    }
+    .footer-bottom a { color: var(--text-dim); text-decoration: none; }
+    .footer-bottom a:hover { color: var(--teal); }
+
+    /* ─── CATEGORY PILL ─── */
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 2px;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    .pill-teal { background: #2dd4a020; color: var(--teal); border: 1px solid #2dd4a030; }
+    .pill-amber { background: #f5b94420; color: var(--amber); border: 1px solid #f5b94430; }
+    .pill-rose { background: #f0647820; color: var(--rose); border: 1px solid #f0647830; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { height: 320px; }
+      .featured-grid { grid-template-columns: 1fr; }
+      .card.featured { grid-row: auto; }
+      .stats-bar { grid-template-columns: 1fr 1fr; }
+      .stat-item { border-right: none; border-bottom: 1px solid var(--border); }
+      .opinion-strip { grid-template-columns: 1fr; }
+      .topics-grid { grid-template-columns: 1fr; }
+      .data-section { grid-template-columns: 1fr; }
+      .latest-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      nav { padding: 0 4vw; }
+      .nav-links { gap: 16px; }
+      .nav-links li:not(:first-child):not(:last-child) { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner">
+    &nbsp;&nbsp;&nbsp; 🤖 AI MENGUBAH CARA BELAJAR · UNESCO: 60% SEKOLAH DI DUNIA MULAI ADOPSI AI · CHATGPT DIGUNAKAN 400 JUTA GURU & SISWA SETIAP BULAN · PENELITIAN: AI BISA KURANGI DROPOUT RATE 35% · DEBAT ETIKA: APAKAH AI MENGGANTIKAN GURU? · INDONESIA LUNCURKAN PROGRAM AI PENDIDIKAN 2025-2030 · LITERASI DIGITAL JADI KURIKULUM WAJIB · AI TUTOR VS GURU MANUSIA: SIAPA LEBIH EFEKTIF? · &nbsp;&nbsp;&nbsp;
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    EduAI <span class="logo-badge">REVIEW</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#berita">Berita</a></li>
+    <li><a href="#topik">Topik</a></li>
+    <li><a href="#data">Data</a></li>
+    <li><a href="#opini">Opini</a></li>
+    <li><a href="#newsletter" class="nav-cta">Newsletter</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Laporan Utama · Juni 2026</div>
+    <h1>AI: <em>Musuh</em><br>atau Mitra<br>Pendidikan?</h1>
+    <p class="hero-desc">
+      Ketika kecerdasan buatan masuk ke ruang kelas, pertanyaan bukan lagi <em>apakah</em> AI akan mengubah cara kita belajar — melainkan <em>seberapa jauh</em> manusia masih memegang kendali.
+    </p>
+    <div class="hero-actions">
+      <a href="#berita" class="btn-primary">Baca Laporan →</a>
+      <a href="#topik" class="btn-secondary">Jelajahi Topik</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=1200&q=80&fit=crop" alt="AI dan Pendidikan" />
+    <div class="hero-overlay"></div>
+    <div class="hero-caption">
+      <span>Foto Pilihan</span>
+      "Ruang kelas masa depan adalah yang mampu memanusiakan teknologi, bukan sebaliknya."
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">72%</div>
+    <div class="stat-label">Siswa sudah gunakan AI untuk tugas harian</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">3.4×</div>
+    <div class="stat-label">Peningkatan nilai rata-rata dengan AI tutor</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">$8.5T</div>
+    <div class="stat-label">Potensi pasar EdTech AI global 2030</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">48%</div>
+    <div class="stat-label">Guru khawatir pekerjaan mereka terancam AI</div>
+  </div>
+</div>
+
+<!-- FEATURED ARTICLES -->
+<section id="berita">
+  <div class="section-header">
+    <span class="section-title">Artikel Unggulan</span>
+    <div class="section-line"></div>
+  </div>
+  <div class="featured-grid">
+
+    <!-- FEATURED MAIN -->
+    <div class="card featured">
+      <div class="card-img-wrap" style="height:340px;">
+        <img src="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=900&q=80&fit=crop" alt="AI dalam Pendidikan" class="card-img" style="height:100%;" />
+      </div>
+      <div class="card-body">
+        <span class="pill pill-teal" style="margin-bottom:14px; display:inline-block;">Laporan Mendalam</span>
+        <div class="card-title">Ketika ChatGPT Lebih Didengar daripada Guru: Krisis Otoritas di Era Generative AI</div>
+        <p class="card-excerpt">Survei terbaru dari 12.000 pelajar Indonesia menunjukkan bahwa 6 dari 10 siswa lebih percaya jawaban AI daripada penjelasan guru mereka. Fenomena ini memicu perdebatan fundamental tentang peran manusia dalam ekosistem pembelajaran modern.</p>
+        <div class="card-meta">
+          <span>Rama Setya Pradana</span>
+          <span class="dot">●</span>
+          <span>4 Juni 2026</span>
+          <span class="dot">●</span>
+          <span>12 menit baca</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIDE CARD 1 -->
+    <div class="card small">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&q=80&fit=crop" alt="Siswa dan AI" class="card-img" />
+      </div>
+      <div class="card-body">
+        <span class="card-tag">Teknologi Pendidikan</span>
+        <div class="card-title">AI Tutor Pribadi: Revolusi atau Ilusi Pembelajaran?</div>
+        <p class="card-excerpt">Platform seperti Khan Academy dan Duolingo sudah gunakan AI adaptif yang menyesuaikan kurikulum setiap siswa secara real-time.</p>
+        <div class="card-meta">
+          <span>3 Juni 2026</span>
+          <span class="dot">●</span>
+          <span>6 menit</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIDE CARD 2 -->
+    <div class="card small">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&q=80&fit=crop" alt="Guru dan Teknologi" class="card-img" />
+      </div>
+      <div class="card-body">
+        <span class="card-tag">Masa Depan Guru</span>
+        <div class="card-title">Guru 2030: Fasilitator, Kurator, atau Supervisor AI?</div>
+        <p class="card-excerpt">Sebuah studi dari Universitas Indonesia memetakan transformasi peran guru dalam satu dekade ke depan di tengah akselerasi AI.</p>
+        <div class="card-meta">
+          <span>2 Juni 2026</span>
+          <span class="dot">●</span>
+          <span>8 menit</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM CARD 1 -->
+    <div class="card small" style="grid-column:2;">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600&q=80&fit=crop" alt="Etika AI" class="card-img" />
+      </div>
+      <div class="card-body">
+        <span class="card-tag">Etika & Kebijakan</span>
+        <div class="card-title">Plagiarisme di Era AI: Ketika Batas Kejujuran Akademik Kabur</div>
+        <div class="card-meta">
+          <span>1 Juni 2026</span>
+          <span class="dot">●</span>
+          <span>5 menit</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM CARD 2 -->
+    <div class="card small" style="grid-column:3;">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80&fit=crop" alt="Data Pendidikan" class="card-img" />
+      </div>
+      <div class="card-body">
+        <span class="card-tag">Riset & Data</span>
+        <div class="card-title">10 Negara Paling Siap Adopsi AI dalam Sistem Pendidikannya</div>
+        <div class="card-meta">
+          <span>31 Mei 2026</span>
+          <span class="dot">●</span>
+          <span>7 menit</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- OPINION STRIP -->
+<section id="opini" class="opinion-strip">
+  <div class="opinion-label-block">
+    <div class="opinion-label">Suara<br>Para<br>Ahli</div>
+  </div>
+  <div class="opinion-cards">
+    <div class="opinion-item">
+      <div class="pill pill-amber" style="margin-bottom:14px;">Pro AI</div>
+      <div class="opinion-quote">"AI tidak menggantikan guru — ia memperbesar kapasitas guru untuk menjangkau setiap siswa yang selama ini terlupakan di pojok kelas."</div>
+      <div class="opinion-author">— Prof. Dewi Kartika, Pakar EdTech, ITB</div>
+    </div>
+    <div class="opinion-item">
+      <div class="pill pill-rose" style="margin-bottom:14px;">Kontra AI</div>
+      <div class="opinion-quote">"Kita sedang membiarkan algoritma mendefinisikan apa yang layak dipelajari manusia. Ini bukan kemajuan — ini penyerahan kedaulatan berpikir."</div>
+      <div class="opinion-author">— Dr. Arman Sudrajat, Filsuf Pendidikan, UGM</div>
+    </div>
+    <div class="opinion-item">
+      <div class="pill pill-teal" style="margin-bottom:14px;">Moderat</div>
+      <div class="opinion-quote">"Pertanyaan yang tepat bukan AI vs Guru, tetapi: guru seperti apa yang mampu berkolaborasi dengan AI tanpa kehilangan jiwanya?"</div>
+      <div class="opinion-author">— Sari Indrawati, M.Pd., Kepala Sekolah Nasional</div>
+    </div>
+    <div class="opinion-item">
+      <div class="pill pill-amber" style="margin-bottom:14px;">Perspektif Siswa</div>
+      <div class="opinion-quote">"AI membantuku belajar kapan saja, tapi tidak ada yang bisa menggantikan rasa percaya diri saat guruku bilang 'kamu bisa melakukannya'."</div>
+      <div class="opinion-author">— Rizky, 17 tahun, Siswa SMA di Bandung</div>
+    </div>
+  </div>
+</section>
+
+<!-- TOPICS / DEEP DIVES -->
+<section id="topik">
+  <div class="section-header">
+    <span class="section-title">Topik Mendalam</span>
+    <div class="section-line"></div>
+  </div>
+  <div class="topics-grid">
+
+    <div class="topic-card">
+      <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=700&q=75&fit=crop" alt="Robot AI" />
+      <div class="topic-body">
+        <div class="topic-num">01</div>
+        <div class="topic-title">AI Generatif & Kreativitas Siswa</div>
+        <p class="topic-desc">Apakah AI meracuni atau justru merangsang kreativitas? Penelitian baru menunjukkan hasil yang mengejutkan tentang hubungan antara penggunaan AI dan daya imajinasi pelajar.</p>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=700&q=75&fit=crop" alt="Coding dan AI" />
+      <div class="topic-body">
+        <div class="topic-num">02</div>
+        <div class="topic-title">Coding di Era AI: Masihkah Perlu Dipelajari?</div>
+        <p class="topic-desc">Ketika AI bisa menulis kode lebih cepat dari manusia, apakah kurikulum pemrograman di sekolah masih relevan? Para ahli memiliki pandangan yang tak terduga.</p>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?w=700&q=75&fit=crop" alt="Anak Belajar" />
+      <div class="topic-body">
+        <div class="topic-num">03</div>
+        <div class="topic-title">Pendidikan Inklusif: AI sebagai Equalizer</div>
+        <p class="topic-desc">Di pelosok desa tanpa akses guru berkualitas, AI menjadi harapan nyata. Kisah dari NTT, Papua, dan Sulawesi tentang bagaimana AI membuka pintu yang lama tertutup.</p>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=700&q=75&fit=crop" alt="Belajar Online" />
+      <div class="topic-body">
+        <div class="topic-num">04</div>
+        <div class="topic-title">Assessment di Era AI: Ujian Masih Relevan?</div>
+        <p class="topic-desc">Ketika siswa bisa meminta AI menjawab soal dalam hitungan detik, sistem penilaian pendidikan global sedang mengalami krisis eksistensial terdalam dalam sejarahnya.</p>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=700&q=75&fit=crop" alt="Diskusi Kelompok" />
+      <div class="topic-body">
+        <div class="topic-num">05</div>
+        <div class="topic-title">Literasi AI: Kompetensi Wajib Abad 21</div>
+        <p class="topic-desc">Memahami cara kerja AI, keterbatasannya, dan bias yang ada di dalamnya kini menjadi keterampilan setara membaca dan menulis. Siapa yang bertanggung jawab mengajarkannya?</p>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=700&q=75&fit=crop" alt="Robot Pendidikan" />
+      <div class="topic-body">
+        <div class="topic-num">06</div>
+        <div class="topic-title">Robot Pengajar: Dari Eksperimen ke Kenyataan</div>
+        <p class="topic-desc">Jepang dan Korea sudah mengerahkan robot fisik di sekolah dasar. Hasilnya? Siswa lebih aktif, tapi ada yang hilang — sesuatu yang hanya bisa dirasakan, bukan diukur.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- DATA VISUALIZATION -->
+<section id="data" class="data-section">
+  <div class="data-chart">
+    <h2>Adopsi AI dalam Pendidikan Indonesia</h2>
+    <p>Persentase institusi pendidikan yang aktif menggunakan alat AI, berdasarkan jenjang (2026)</p>
+    <div class="bar-chart">
+      <div class="bar-item">
+        <span class="bar-label">Perguruan Tinggi</span>
+        <div class="bar-track"><div class="bar-fill" style="width:84%;background:var(--teal);"></div></div>
+        <span class="bar-pct">84%</span>
+      </div>
+      <div class="bar-item">
+        <span class="bar-label">SMA / SMK</span>
+        <div class="bar-track"><div class="bar-fill" style="width:61%;background:var(--teal-dim);"></div></div>
+        <span class="bar-pct">61%</span>
+      </div>
+      <div class="bar-item">
+        <span class="bar-label">SMP</span>
+        <div class="bar-track"><div class="bar-fill" style="width:38%;background:#1c8a64;"></div></div>
+        <span class="bar-pct">38%</span>
+      </div>
+      <div class="bar-item">
+        <span class="bar-label">Sekolah Dasar</span>
+        <div class="bar-track"><div class="bar-fill" style="width:19%;background:#145045;"></div></div>
+        <span class="bar-pct">19%</span>
+      </div>
+      <div class="bar-item">
+        <span class="bar-label">PAUD / TK</span>
+        <div class="bar-track"><div class="bar-fill" style="width:7%;background:#0d3530;"></div></div>
+        <span class="bar-pct">7%</span>
+      </div>
+    </div>
+  </div>
+  <div class="data-aside">
+    <div class="data-stat-big">
+      <div class="big-num">2031</div>
+      <div class="big-label">Tahun ketika mayoritas interaksi pembelajaran diproyeksikan dimediasi oleh AI (McKinsey Global Institute)</div>
+    </div>
+    <div class="data-stat-big" style="border-color: var(--amber);">
+      <div class="big-num" style="color:var(--amber);">$340M</div>
+      <div class="big-label">Investasi pemerintah Indonesia untuk program AI dalam pendidikan 2025–2030</div>
+    </div>
+    <div class="data-stat-big" style="border-color: var(--rose);">
+      <div class="big-num" style="color:var(--rose);">1 dari 3</div>
+      <div class="big-label">Pelajar mengaku pernah menyerahkan tulisan yang sepenuhnya dibuat AI tanpa penyuntingan apapun</div>
+    </div>
+  </div>
+</section>
+
+<!-- LATEST ARTICLES -->
+<section>
+  <div class="section-header">
+    <span class="section-title">Artikel Terbaru</span>
+    <div class="section-line"></div>
+  </div>
+  <div class="latest-grid">
+    <div class="latest-list">
+
+      <div class="latest-item">
+        <div>
+          <div class="latest-tag">Kebijakan Pendidikan</div>
+          <div class="latest-title">Kemendikbud Rilis Panduan Penggunaan AI yang Bertanggung Jawab di Sekolah</div>
+          <p class="latest-excerpt">Regulasi baru ini mewajibkan transparansi penggunaan AI dalam tugas akademik dan membentuk komite etika di tiap institusi pendidikan tinggi.</p>
+        </div>
+        <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=300&q=70&fit=crop" alt="Kebijakan" class="latest-img" />
+      </div>
+
+      <div class="latest-item">
+        <div>
+          <div class="latest-tag">Inovasi Pembelajaran</div>
+          <div class="latest-title">Sekolah Ini Ganti PR Tradisional dengan Proyek Berbasis AI — Hasilnya Mengejutkan</div>
+          <p class="latest-excerpt">SMA Nusantara di Surabaya jadi pelopor: siswa diminta berkolaborasi dengan AI untuk memecahkan masalah nyata di komunitas mereka.</p>
+        </div>
+        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=300&q=70&fit=crop" alt="Inovasi" class="latest-img" />
+      </div>
+
+      <div class="latest-item">
+        <div>
+          <div class="latest-tag">Kesehatan Mental</div>
+          <div class="latest-title">AI Companion vs Konselor Sekolah: Siapa yang Lebih Dipercaya Remaja?</div>
+          <p class="latest-excerpt">Fenomena baru yang mengkhawatirkan: remaja Indonesia lebih nyaman berbagi masalah emosional kepada chatbot AI daripada kepada guru BK mereka sendiri.</p>
+        </div>
+        <img src="https://images.unsplash.com/photo-1573496799652-408c2ac9fe98?w=300&q=70&fit=crop" alt="Kesehatan Mental" class="latest-img" />
+      </div>
+
+      <div class="latest-item">
+        <div>
+          <div class="latest-tag">Riset Global</div>
+          <div class="latest-title">Harvard Study: Siswa yang Belajar dengan AI Lebih Cepat Tapi Lebih Mudah Lupa</div>
+          <p class="latest-excerpt">Temuan kontroversial ini mempertanyakan apakah efisiensi AI dalam pembelajaran jangka pendek benar-benar menguntungkan retensi pengetahuan jangka panjang.</p>
+        </div>
+        <img src="https://images.unsplash.com/photo-1532012197267-da84d127e765?w=300&q=70&fit=crop" alt="Riset" class="latest-img" />
+      </div>
+
+    </div>
+
+    <div class="sidebar">
+      <div class="sidebar-title">Paling Banyak Dibaca</div>
+      <div class="sidebar-item">
+        <div class="sidebar-num">01 ·</div>
+        <div class="sidebar-ttl">5 Alat AI yang Harus Dikenal Setiap Guru di 2026</div>
+      </div>
+      <div class="sidebar-item">
+        <div class="sidebar-num">02 ·</div>
+        <div class="sidebar-ttl">Apakah Kecerdasan Emosional Manusia Masih Relevan di Era AI?</div>
+      </div>
+      <div class="sidebar-item">
+        <div class="sidebar-num">03 ·</div>
+        <div class="sidebar-ttl">Panduan Lengkap: Cara Membangun Literasi AI untuk Anak SD</div>
+      </div>
+      <div class="sidebar-item">
+        <div class="sidebar-num">04 ·</div>
+        <div class="sidebar-ttl">Universitas Top Dunia Larang AI: Siapa yang Benar?</div>
+      </div>
+      <div class="sidebar-item">
+        <div class="sidebar-num">05 ·</div>
+        <div class="sidebar-ttl">Dari Murid ke Mentor: Kisah Guru Berusia 58 Tahun yang Belajar AI</div>
+      </div>
+      <div class="sidebar-item">
+        <div class="sidebar-num">06 ·</div>
+        <div class="sidebar-ttl">Debat: Haruskah Ujian Nasional Dilarang di Era Generative AI?</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="newsletter" class="newsletter">
+  <h2>Tetap <em>Terdepan</em><br>dalam Revolusi Ini</h2>
+  <p>Rangkuman mingguan tentang AI dan pendidikan — riset terbaru, perdebatan paling hangat, dan perspektif yang tak kamu temukan di tempat lain.</p>
+  <div class="newsletter-form">
+    <input type="email" placeholder="emailmu@contoh.com" />
+    <button>Daftar Gratis</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">EduAI Review</div>
+      <p class="footer-tagline">Publikasi independen yang meliput persimpangan antara kecerdasan buatan dan masa depan pendidikan Indonesia dan dunia. Dibangun untuk pemikir, pendidik, dan penasaran.</p>
+      <br/>
+      <p style="font-size:12px; color:var(--text-dim); font-family:'DM Mono',monospace;">
+        © 2026 EduAI Review · Dibuat oleh<br/>
+        <span style="color:var(--teal);">Rama Setya Pradana</span>
+      </p>
+    </div>
+    <div class="footer-col">
+      <h4>Topik</h4>
+      <ul>
+        <li><a href="#">Kecerdasan Buatan</a></li>
+        <li><a href="#">Kebijakan Pendidikan</a></li>
+        <li><a href="#">Inovasi Pembelajaran</a></li>
+        <li><a href="#">Etika & Tata Kelola</a></li>
+        <li><a href="#">Riset & Data</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Tentang</h4>
+      <ul>
+        <li><a href="#">Tentang Kami</a></li>
+        <li><a href="#">Tim Redaksi</a></li>
+        <li><a href="#">Panduan Editorial</a></li>
+        <li><a href="#">Hubungi Kami</a></li>
+        <li><a href="#">Kontribusi</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Ikuti Kami</h4>
+      <ul>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Twitter / X</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">YouTube</a></li>
+        <li><a href="#">RSS Feed</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 EduAI Review · Hak Cipta Dilindungi</span>
+    <span>
+      <a href="#">Kebijakan Privasi</a> &nbsp;·&nbsp;
+      <a href="#">Syarat & Ketentuan</a> &nbsp;·&nbsp;
+      <a href="#">Disclaimer</a>
+    </span>
+    <span style="color:var(--teal);">Dibuat oleh Rama Setya Pradana</span>
+  </div>
+</footer>
+
+<script>
+  // Animate bars when in view
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.bar-fill').forEach(b => {
+          b.style.animation = 'none';
+          void b.offsetWidth;
+          b.style.animation = 'barGrow 1.2s ease forwards';
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.bar-chart').forEach(el => observer.observe(el));
+
+  // Smooth nav active state
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+
+  // Newsletter button feedback
+  document.querySelector('.newsletter-form button').addEventListener('click', function() {
+    const input = this.previousElementSibling;
+    if (input.value.includes('@')) {
+      this.textContent = '✓ Terdaftar!';
+      this.style.background = '#2dd4a0';
+      input.value = '';
+      setTimeout(() => { this.textContent = 'Daftar Gratis'; this.style.background = ''; }, 3000);
+    } else {
+      input.style.borderColor = '#f06478';
+      setTimeout(() => input.style.borderColor = '', 1500);
+    }
+  });
+</script>
+</body>
+</html>
